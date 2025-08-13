@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta Regalo - Paquete de Viaje</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-flex">
+        <div class="side-image"></div>
+        <div class="container py-5">
+            <h1 class="text-center mb-4">¡Crea tu Paquete de Viaje de tus sueños!</h1>
+            <div class="card">
+                <div class="card-body">
+                    <h2>Selecciona los Detalles</h2>
+                    <form id="travelForm">
+                        <div class="mb-3">
+                            <label for="country" class="form-label">Elige el País</label>
+                            <select id="country" class="form-select" required>
+                                <option value="">Selecciona un país</option>
+                                <option value="Latino_america">Latino America</option>
+                                <option value="Europa">Europa</option>
+                                <option value="Turquia">Turquía</option>
+                                <option value="Francia">Francia</option>
+                                <option value="Islas_maldivas">Islas Maldivas</option>
+                                <option value="EEUU">EE.UU.</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="transport" class="form-label">Método de Transporte</label>
+                            <select id="transport" class="form-select" required>
+                                <option value="tour_dirigido">Tour dirigido (en transporte terrestre)</option>
+                                <option value="tour_independiente">Tour independiente</option>
+                                <option value="Crucero">Viaje en Crucero</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tipoviaje" class="form-label">Tipo de Viaje</label>
+                            <select id="tipoviaje" class="form-select" required>
+                                <option value="familia">En familia</option>
+                                <option value="pareja">En pareja</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tiempo" class="form-label">Tiempo de Viaje</label>
+                            <select id="tiempo" class="form-select" required>
+                                <option value="una_semana">1 semana</option>
+                                <option value="diez_dias"> 10 dias</option>
+                                <option value="doce_dias">12 dias</option>
+                                <option value="quince_dias">15 dias</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fechastentativas" class="form-label">Tipo de Viaje</label>
+                            <select id="fechastentativas" class="form-select" required>
+                                <option value="finales">Finales del 2025</option>
+                                <option value="noviembre">Noviembre 2025</option>
+                                <option value="mayo">Mayo 2026 (despues de caimanes, carnavales, y cumple de lucia)</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="date" class="form-label">Fecha del Viaje</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Generar Tarjeta</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Animación del regalo -->
+            <div class="gift-animation" id="giftAnimation"></div>
+
+            <!-- Tarjeta de Regalo -->
+            <div id="giftCard" class="card">
+                <div class="card-body">
+                    <h4 class="card-title text-center">¡Felicidades! Has armado Tu Paquete de Viaje soñado</h4>
+                    <p><strong>País elegido:</strong> <span id="selectedCountry"></span></p>
+                    <p><strong>Método de Transporte:</strong> <span id="selectedTransport"></span></p>
+                    <p><strong>Fecha del Viaje:</strong> <span id="selectedDate"></span></p>
+                    <p><strong>Tipo de Viaje:</strong> <span id="selectedtipoviaje"></span></p>
+                    <p><strong>Tiempo:</strong> <span id="selectedtiempo"></span></p>
+                    <p><strong>Fechas tentativas:</strong> <span id="selectedfechastentativas"></span></p>
+                    <p><strong>Princesa <br>
+Quiero llevarte a un lugar donde podamos escapar del día a día, donde el tiempo se detenga solo para nosotros, y donde podamos crear recuerdos que duren toda la vida. Un viaje solo para ti y para mí, donde podamos disfrutar de cada momento juntos, reír, soñar y sentirnos más conectados que nunca.<br>
+Te invito a un viaje que será nuestro, un espacio para celebrar nuestro amor, para descubrir <br>cosas nuevas juntos y para recordar por qué nos enamoramos en primer lugar. Será un viaje lleno de sorpresas, de momentos inolvidables y de amor.<br>
+¿Quieres venir conmigo?<br>
+Con todo mi amor,
+Quien te ama, más que a nada en el mundo</strong></p>
+                    <blockquote class="blockquote">
+                        <p id="selectedMessage"></p>
+                    </blockquote>
+                    <p class="text-center">¡Disfruten de este maravilloso viaje!</p>
+                </div>
+            </div>
+
+            <!-- Animación de serpentinas y pastel -->
+            <div id="birthdayAnimation" class="text-center" style="display:none;">
+                <div class="confetti"></div>
+                <div class="cake">
+                    <div class="plate"></div>
+                    <div class="cake-body"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuenta Regresiva -->
+            <div id="countdown" class="text-center mt-3">
+                <p>La sorpresa llegará en <span id="secondsLeft">5</span> segundos...</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
